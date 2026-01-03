@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
-import { Stage, Layer, Rect, Image as KonvaImage, Group } from 'react-konva';
+import { Stage, Layer, Rect, Image as KonvaImage, Group, Text } from 'react-konva';
 import Konva from 'konva';
 import { useEditorStore } from '@/store/editorStore';
 import { frames } from '@/lib/frames';
@@ -26,7 +26,7 @@ export default function EditorCanvas({ stageRef }: EditorCanvasProps) {
     const [dimensions, setDimensions] = useState({ width: 800, height: 600 });
     const [loadedImage, setLoadedImage] = useState<HTMLImageElement | null>(null);
 
-    const { image, frame, background, imagePosition, setImagePosition } = useEditorStore();
+    const { image, frame, background, imagePosition, setImagePosition, caption, captionColor } = useEditorStore();
     const frameConfig = frames[frame];
 
     // Calculate canvas dimensions
@@ -246,6 +246,24 @@ export default function EditorCanvas({ stageRef }: EditorCanvasProps) {
                             height={8}
                             cornerRadius={4}
                             fill="#333333"
+                        />
+                    )}
+
+                    {/* AI Generated Caption */}
+                    {caption && (
+                        <Text
+                            text={caption}
+                            x={0}
+                            y={frameCenterY + frameConfig.height + 30}
+                            width={canvasWidth}
+                            align="center"
+                            fontSize={32}
+                            fontFamily="Inter, system-ui, sans-serif"
+                            fontStyle="bold"
+                            fill={captionColor}
+                            shadowColor="rgba(0,0,0,0.3)"
+                            shadowBlur={10}
+                            shadowOffsetY={4}
                         />
                     )}
                 </Layer>

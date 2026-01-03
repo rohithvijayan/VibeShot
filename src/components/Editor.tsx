@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { UploadCloud, Smartphone, Monitor, Tablet } from 'lucide-react';
 import { useEditorStore } from '@/store/editorStore';
 import ControlPanel from './ControlPanel';
+import VibeInput from './VibeInput';
 import Konva from 'konva';
 
 // Dynamic import for EditorCanvas (react-konva doesn't work with SSR)
@@ -132,8 +133,14 @@ export default function Editor() {
                         </div>
                     )}
 
+
                     {/* Konva Canvas */}
                     <EditorCanvas stageRef={stageRef} />
+                </div>
+
+                {/* Vibe Input - AI Magic Bar */}
+                <div className="px-6 pt-4">
+                    <VibeInput />
                 </div>
 
                 {/* Control Panel */}
